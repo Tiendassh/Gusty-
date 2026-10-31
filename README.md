@@ -10,11 +10,27 @@ View your app in AI Studio: https://ai.studio/apps/d3e6f4e7-db2f-4fcf-a72f-aed34
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Copy `.env.example` to `.env.local` and set the required values.
 3. Run the app:
    `npm run dev`
+4. Open the app in your browser at `http://localhost:8000`
+
+## Port configuration
+
+This project is configured to run on port `8000` by default.
+
+If you want to override it explicitly, run:
+
+```bash
+PORT=8000 npm run dev
+```
+
+or:
+
+```bash
+PORT=8000 npm run start
+```
