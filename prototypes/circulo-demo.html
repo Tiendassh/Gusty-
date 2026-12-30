@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CÍRCULO — Demo</title>
+<style>
+:root{--bg:#090811;--panel:#151323;--panel2:#1d1930;--line:#302943;--text:#f4efff;--muted:#b6abc9;--violet:#b58cff;--cyan:#72d9e8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#292044 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;background:#0b0914eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.brand{font-weight:800;letter-spacing:.22em;color:#d9c2ff}.demo{font-size:11px;color:#e6d7ff;border:1px solid #69538c;border-radius:20px;padding:5px 9px}
+main{max-width:760px;margin:auto;padding:22px 16px 100px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:10px 0 12px}h2{font-size:22px;margin:0 0 12px}p{color:var(--muted);line-height:1.55;margin:8px 0}
+.card{background:linear-gradient(145deg,#191629,#12101d);border:1px solid var(--line);border-radius:20px;padding:18px;margin:15px 0;box-shadow:0 12px 35px #0003}
+button{border:0;border-radius:13px;padding:12px 15px;font-weight:700;background:linear-gradient(120deg,#a77bf1,#6eabd9);color:#120d20;cursor:pointer}
+button.secondary{background:#262137;color:#e8ddfa;border:1px solid #44395a}button.ghost{background:transparent;color:#d7c5f5;border:1px solid #57466f}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.pill{display:inline-block;padding:6px 10px;border-radius:20px;background:#28213a;color:#d7c6f4;font-size:12px;margin:4px 4px 0 0}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0d0b16f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:3}
+.nav button{background:transparent;color:#b9accd;padding:9px 11px;font-size:12px}.nav button.active{background:#29213b;color:#e8d8ff}
+.view{display:none}.view.active{display:block}.person{display:flex;gap:13px;align-items:flex-start}.avatar{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#7656a7,#273b63);display:grid;place-items:center;font-size:25px;flex-shrink:0}
+textarea,input{width:100%;background:#0e0c17;border:1px solid #403451;color:var(--text);border-radius:12px;padding:12px;font:inherit;margin:7px 0 12px}
+label{font-size:13px;color:#d5c8e6}.notice{border-left:3px solid var(--violet);padding:10px 13px;background:#211a31;border-radius:0 12px 12px 0;color:#d9cdec;font-size:13px;margin:12px 0}
+.small{font-size:12px;color:#998eaa}.hidden{display:none!important}.match{border:1px solid #65518a;background:#201a31;padding:12px;border-radius:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="brand">CÍRCULO</div><span class="demo">DEMO · PERFILES FICTICIOS</span></header>
+<main>
+<section id="inicio" class="view active">
+ <div class="eyebrow">Un espacio privado para ser vos</div>
+ <h1>Todos llevamos<br>algo dentro.</h1>
+ <p>Conocé personas por lo que piensan, sienten y desean compartir. Sin mostrarlo todo. Sin apuro.</p>
+ <div class="card">
+  <div class="eyebrow">Tu espacio</div><h2>Primero conocé mi mundo.</h2>
+  <p>Tu perfil empieza siendo privado. Vos elegís qué compartir y con quién.</p>
+  <div class="actions"><button onclick="go('mundo')">Entrar a mi mundo</button><button class="secondary" onclick="go('descubrir')">Descubrir personas</button></div>
+ </div>
+ <div class="card"><h2>¿Cómo funciona?</h2>
+  <p><b>01 · Descubrir</b> — explorás intereses y pensamientos.</p>
+  <p><b>02 · Conectar</b> — mandás una señal privada.</p>
+  <p><b>03 · Compartir</b> — si hay interés mutuo, conversan.</p>
+  <p><b>04 · Confiar</b> — cada uno decide qué revelar.</p>
+ </div>
+ <p class="small">Esta demo usa perfiles inventados para mostrar el funcionamiento. No hay personas reales ni mensajes enviados.</p>
+</section>
+
+<section id="descubrir" class="view">
+ <div class="eyebrow">Exploración privada</div><h1>Personas por descubrir</h1>
+ <p>Perfiles de ejemplo. Mirá primero sus mundos, no sus apariencias.</p>
+ <div class="card">
+  <div class="person"><div class="avatar">🌙</div><div><b>Sol · 34</b><div class="small">Perfil de ejemplo</div><span class="pill">Cine</span><span class="pill">Conversaciones profundas</span><span class="pill">Nuevas experiencias</span></div></div>
+  <p>«Me cuesta hablar de algunas cosas, pero valoro la gente que escucha sin juzgar».</p>
+  <div class="actions"><button onclick="signal('Sol')">Enviar interés privado</button><button class="secondary" onclick="showDetail('Sol','Le gusta el cine, las charlas largas y conocer personas sin apurarse. Le importa la confianza.')">Conocer su mundo</button></div>
+ </div>
+ <div class="card">
+  <div class="person"><div class="avatar">🌿</div><div><b>Alex · 31</b><div class="small">Perfil de ejemplo</div><span class="pill">Amistad</span><span class="pill">Música</span><span class="pill">Confianza</span></div></div>
+  <p>«Quiero poder ser yo, incluso cuando no tengo todo resuelto».</p>
+  <div class="actions"><button onclick="signal('Alex')">Enviar interés privado</button><button class="secondary" onclick="showDetail('Alex','Disfruta la música, la amistad sincera y los espacios donde se puede hablar con libertad.')">Conocer su mundo</button></div>
+ </div>
+ <div id="detail" class="card hidden"></div>
+</section>
+
+<section id="mundo" class="view">
+ <div class="eyebrow">Tu perfil · Solo vos por ahora</div><h1>Mi mundo</h1>
+ <p>Completá lo que quieras. En esta demo nada se publica ni se comparte automáticamente.</p>
+ <div class="card"><label>¿Cómo querés que te llamen?</label><input id="alias" placeholder="Tu seudónimo">
+ <label>Algo que me gusta</label><textarea id="likes" rows="2" placeholder="Intereses, música, películas, ideas..."></textarea>
+ <label>Algo que me cuesta decir</label><textarea id="secret" rows="3" placeholder="Esto queda privado en esta demo..."></textarea>
+ <label>Algo que me gustaría descubrir</label><textarea id="wish" rows="2" placeholder="Una curiosidad, una experiencia, una conversación..."></textarea>
+ <div class="notice">🔒 En el producto real, cada sección tendría permisos separados. Nadie —ni el equipo fundador— podría leer lo privado por defecto.</div>
+ <button onclick="saveProfile()">Guardar mi borrador</button> <span id="saved" class="small"></span>
+ </div>
+</section>
+
+<section id="interes" class="view">
+ <div class="eyebrow">Señales privadas</div><h1>Te tiraron ficha</h1>
+ <div class="card"><h2>Tu bandeja de interés</h2><p id="empty">Todavía no hay señales en esta demo. Cuando dos personas expresan interés, se habilita una conexión privada.</p><div id="signals"></div></div>
+ <div class="card"><h2>Tu señal enviada</h2><p id="sent">Todavía no enviaste ninguna señal.</p><p class="small">Enviar interés no revela tu perfil completo ni obliga a la otra persona a responder.</p></div>
+</section>
+
+<section id="conexiones" class="view">
+ <div class="eyebrow">Cuando el interés es mutuo</div><h1>Conexiones</h1>
+ <div class="card"><h2>Una conversación empieza de a dos</h2><p>En la app real, el chat se abre solo cuando ambas personas aceptan. Cada una puede bloquear, salir o denunciar en cualquier momento.</p><div class="notice">En esta demo no se contacta a nadie: los botones solo muestran cómo sería el recorrido.</div><button class="secondary" onclick="go('descubrir')">Volver a descubrir</button></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-page="inicio" onclick="go('inicio')">Inicio</button>
+<button data-page="descubrir" onclick="go('descubrir')">Descubrir</button>
+<button data-page="mundo" onclick="go('mundo')">Mi mundo</button>
+<button data-page="interes" onclick="go('interes')">Interés</button>
+<button data-page="conexiones" onclick="go('conexiones')">Conexiones</button>
+</nav>
+<script>
+function go(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0)}
+let sent=[];
+function signal(name){if(!sent.includes(name))sent.push(name);document.getElementById('sent').textContent='Enviaste una señal privada a '+sent.join(', ')+'. En una app real, solo esa persona podría verla.';alert('Señal de interés simulada para '+name+'. No se envió nada.');}
+function showDetail(name,desc){let d=document.getElementById('detail');d.classList.remove('hidden');d.innerHTML='<h2>El mundo de '+name+'</h2><p>'+desc+'</p><p class="small">Perfil ficticio de demostración.</p>';d.scrollIntoView({behavior:'smooth',block:'center'})}
+function saveProfile(){document.getElementById('saved').textContent='Borrador guardado solo en esta pantalla.'}
+</script>
+</body></html>
