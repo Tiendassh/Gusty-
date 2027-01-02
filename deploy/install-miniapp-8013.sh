@@ -37,7 +37,12 @@ if ! id afinidadapp >/dev/null 2>&1; then useradd --system --home-dir "$APP_DIR"
 if [[ -e "$APP_DIR" ]]; then mv "$APP_DIR" "$BACKUP_DIR"; echo "Respaldo: $BACKUP_DIR"; fi
 mv "$TMP_DIR/app" "$APP_DIR"
 chown -R afinidadapp:afinidadapp "$APP_DIR"
-echo '[5/6] Creando servicio systemd...'
+echo '[5/6] Creando configuración privada y servicio systemd...'
+if [[ ! -f /etc/afinidad-nocturna.env ]]; then
+  install -m 600 /dev/null /etc/afinidad-nocturna.env
+  printf '%s\\n' 'TELEGRAM_BOT_TOKEN=' 'TELEGRAM_ALLOWED_USER_ID=' > /etc/afinidad-nocturna.env
+fi
+chmod 600 /etc/afinidad-nocturna.env
 cat > "/etc/systemd/system/$SERVICE" <<UNIT
 [Unit]
 Description=Afinidad Nocturna Telegram Mini App
@@ -50,6 +55,7 @@ Group=afinidadapp
 WorkingDirectory=$APP_DIR
 Environment=NODE_ENV=production
 Environment=PORT=$PORT
+EnvironmentFile=-/etc/afinidad-nocturna.env
 ExecStart=$NODE_BIN server.ts
 Restart=on-failure
 RestartSec=5
