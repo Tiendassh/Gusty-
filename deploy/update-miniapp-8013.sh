@@ -2,7 +2,7 @@
 set -Eeuo pipefail
 
 REPO='https://github.com/Tiendassh/Gusty-.git'
-BRANCH='afinidad-nocturna-miniapp'
+BRANCH='afinidad-nocturna-light-demo'
 APP_DIR='/opt/afinidad-nocturna-miniapp'
 SERVICE='afinidad-nocturna-miniapp.service'
 ENV_FILE='/etc/afinidad-nocturna.env'
