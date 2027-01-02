@@ -21,7 +21,8 @@ export function verifyTelegramInitData(initData: string, botToken: string) {
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
 
   const authDate = Number(params.get('auth_date'));
-  if (!Number.isFinite(authDate) || Math.floor(Date.now() / 1000) - authDate > 86400) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isFinite(authDate) || authDate > now + 60 || now - authDate > 86400) return null;
 
   try {
     const user = JSON.parse(params.get('user') || 'null');
