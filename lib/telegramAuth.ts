@@ -22,7 +22,8 @@ export function verifyTelegramInitData(initData: string, botToken: string) {
 
   const authDate = Number(params.get('auth_date'));
   const now = Math.floor(Date.now() / 1000);
-  if (!Number.isFinite(authDate) || authDate > now + 60 || now - authDate > 86400) return null;
+  // Las credenciales de inicio de Telegram se aceptan durante una hora.
+  if (!Number.isFinite(authDate) || authDate > now + 60 || now - authDate > 3600) return null;
 
   try {
     const user = JSON.parse(params.get('user') || 'null');
