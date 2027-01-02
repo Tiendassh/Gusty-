@@ -12,8 +12,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: 'Anonymous Chat',
-  description: 'Videollamadas, salas de chat y debates anónimos',
+  title: 'Afinidad Nocturna',
+  description: 'Un espacio privado de conexiones y afinidades +18',
 };
 
 export default function RootLayout({
