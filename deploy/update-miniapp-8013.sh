@@ -11,7 +11,20 @@ TMP_DIR="$(mktemp -d /opt/afinidad-miniapp-update.XXXXXX)"
 BACKUP_DIR="${APP_DIR}.backup.$(date +%Y%m%d-%H%M%S)"
 WAS_STOPPED=0
 cleanup(){ rm -rf "$TMP_DIR"; }
-trap cleanup EXIT
+rollback_on_error(){
+  status=$?
+  if (( status != 0 )) && (( WAS_STOPPED )) && [[ -d "$BACKUP_DIR" ]]; then
+    echo 'Falló la actualización; restaurando la versión anterior...'
+    systemctl stop "$SERVICE" >/dev/null 2>&1 || true
+    rm -rf "$APP_DIR"
+    mv "$BACKUP_DIR" "$APP_DIR"
+    systemctl daemon-reload >/dev/null 2>&1 || true
+    systemctl start "$SERVICE" >/dev/null 2>&1 || true
+  fi
+  cleanup
+  exit "$status"
+}
+trap rollback_on_error EXIT
 
 if [[ $EUID -ne 0 ]]; then echo 'ERROR: ejecutá como root.'; exit 1; fi
 for cmd in git node npm systemctl curl python3; do
@@ -84,6 +97,7 @@ echo '[5/5] Comprobando la respuesta local...'
 for i in $(seq 1 20); do
   if curl --silent --show-error --fail --max-time 2 "http://127.0.0.1:$PORT/" >/dev/null; then
     echo 'ACTUALIZACIÓN OK: la Mini App responde en el puerto 8013.'
+    WAS_STOPPED=0
     echo "Respaldo anterior: $BACKUP_DIR"
     echo 'La configuración privada permanece en /etc/afinidad-nocturna.env.'
     systemctl --no-pager --full status "$SERVICE" | sed -n '1,12p'
