@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Script from 'next/script';
 
 declare global {
   interface Window {
@@ -46,7 +45,6 @@ export default function AfinidadNocturnaHome() {
 
   return (
     <>
-      <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
       <main className="min-h-screen bg-[#09070f] text-[#f2edf8] flex items-center justify-center px-6 py-12">
         <section className="w-full max-w-xl rounded-3xl border border-[#76618d]/40 bg-gradient-to-b from-[#1b1425] to-[#0d0a13] p-8 shadow-2xl">
           <div className="mb-8 text-center">
