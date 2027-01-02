@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 REPO='https://github.com/Tiendassh/Gusty-.git'
-BRANCH='afinidad-nocturna-miniapp'
+BRANCH='afinidad-nocturna-light-demo'
 APP_DIR='/opt/afinidad-nocturna-miniapp'
 SERVICE='afinidad-nocturna-miniapp.service'
 PORT='8013'
@@ -40,7 +40,7 @@ chown -R afinidadapp:afinidadapp "$APP_DIR"
 echo '[5/6] Creando configuración privada y servicio systemd...'
 if [[ ! -f /etc/afinidad-nocturna.env ]]; then
   install -m 600 /dev/null /etc/afinidad-nocturna.env
-  printf '%s\\n' 'TELEGRAM_BOT_TOKEN=' 'TELEGRAM_ALLOWED_USER_ID=' > /etc/afinidad-nocturna.env
+  printf '%s\n' 'TELEGRAM_BOT_TOKEN=' 'TELEGRAM_ALLOWED_USER_ID=' > /etc/afinidad-nocturna.env
 fi
 chmod 600 /etc/afinidad-nocturna.env
 cat > "/etc/systemd/system/$SERVICE" <<UNIT
